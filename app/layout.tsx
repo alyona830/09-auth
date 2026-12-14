@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
-import TanstackProvider from '@/components/TanstackProvider/TanstackProvider';
+import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
 import AuthProvider from '@/components/AuthProvider/AuthProvider';
 import './globals.css';
 
@@ -44,14 +44,14 @@ export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
     <html lang="en">
       <body className={roboto.variable}>
-        <TanstackProvider>
+        <TanStackProvider>
           <AuthProvider>
             <Header />
             {children}
             {modal}
             <Footer />
           </AuthProvider>
-        </TanstackProvider>
+        </TanStackProvider>
       </body>
     </html>
   );
