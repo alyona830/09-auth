@@ -26,6 +26,10 @@ application in Project Settings → Environment Variables (without a trailing sl
 
 - Home, notes filter (`/notes/filter/:tag`), note details (`/notes/:id`) and create
   (`/notes/action/create`) pages
+- Parallel and intercepted routes: the notes sidebar is rendered through the `@sidebar` slot in
+  `app/(private routes)/notes/filter/layout.tsx`, and note preview on soft navigation is an
+  intercepted modal route `app/@modal/(.)notes/[id]` rendered in the `modal` slot of the root
+  `app/layout.tsx`
 - Registration (`/sign-up`), login (`/sign-in`), profile (`/profile`) and profile editing
   (`/profile/edit`) pages
 - Route protection with `proxy.ts`: unauthenticated users are redirected from private routes to
