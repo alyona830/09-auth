@@ -6,15 +6,18 @@ import css from './Modal.module.css';
 
 interface ModalProps {
   children: ReactNode;
+  onClose?: () => void;
 }
 
-export default function Modal({ children }: ModalProps) {
+export default function Modal({ children, onClose }: ModalProps) {
   const router = useRouter();
+
+  const handleClose = onClose ?? (() => router.back());
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        router.back();
+        handleClose();
       }
     }
 
@@ -25,11 +28,11 @@ export default function Modal({ children }: ModalProps) {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [router]);
+  }, [handleClose]);
 
   function handleBackdropClick(event: React.MouseEvent<HTMLDivElement>) {
     if (event.target === event.currentTarget) {
-      router.back();
+      handleClose();
     }
   }
 

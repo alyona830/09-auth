@@ -3,14 +3,18 @@
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { fetchNoteById } from '@/lib/api/clientApi';
+import Modal from '@/components/Modal/Modal';
 import css from './NotePreview.client.module.css';
 
 interface NotePreviewProps {
   id: string;
+  onClose?: () => void;
 }
 
-export default function NotePreview({ id }: NotePreviewProps) {
+export default function NotePreview({ id, onClose }: NotePreviewProps) {
   const router = useRouter();
+
+  const handleClose = onClose ?? (() => router.back());
 
   const {
     data: note,
@@ -22,24 +26,34 @@ export default function NotePreview({ id }: NotePreviewProps) {
   });
 
   if (isLoading) {
-    return <p>Loading note...</p>;
+    return (
+      <Modal onClose={handleClose}>
+        <p>Loading note...</p>
+      </Modal>
+    );
   }
 
   if (isError || !note) {
-    return <p>Failed to load note.</p>;
+    return (
+      <Modal onClose={handleClose}>
+        <p>Failed to load note.</p>
+      </Modal>
+    );
   }
 
   return (
-    <div className={css.item}>
-      <div className={css.header}>
-        <h2>{note.title}</h2>
-        <span className={css.tag}>{note.tag}</span>
+    <Modal onClose={handleClose}>
+      <div className={css.item}>
+        <div className={css.header}>
+          <h2>{note.title}</h2>
+          <span className={css.tag}>{note.tag}</span>
+        </div>
+        <p className={css.content}>{note.content}</p>
+        <p className={css.date}>{new Date(note.createdAt).toLocaleString()}</p>
+        <button type="button" className={css.backBtn} onClick={handleClose}>
+          ← Go back
+        </button>
       </div>
-      <p className={css.content}>{note.content}</p>
-      <p className={css.date}>{new Date(note.createdAt).toLocaleString()}</p>
-      <button type="button" className={css.backBtn} onClick={() => router.back()}>
-        ← Go back
-      </button>
-    </div>
+    </Modal>
   );
 }
