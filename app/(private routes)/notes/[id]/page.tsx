@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import { fetchNoteById } from '@/lib/api/serverApi';
-import NoteDetails from '@/components/NoteDetails/NoteDetails';
+import NoteDetails from './NoteDetails.client';
 
 interface NotePageProps {
   params: Promise<{ id: string }>;

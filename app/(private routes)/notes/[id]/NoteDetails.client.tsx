@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { fetchNoteById } from '@/lib/api/clientApi';
-import css from './NoteDetails.module.css';
+import css from './NoteDetails.client.module.css';
 
 interface NoteDetailsProps {
   id: string;

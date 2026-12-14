@@ -5,16 +5,16 @@ import Link from 'next/link';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { fetchNotes } from '@/lib/api/clientApi';
 import type { NoteTag } from '@/types/note';
-import SearchBox from '../SearchBox/SearchBox';
-import Pagination from '../Pagination/Pagination';
-import NoteList from '../NoteList/NoteList';
-import css from './NotesClient.module.css';
+import SearchBox from '@/components/SearchBox/SearchBox';
+import Pagination from '@/components/Pagination/Pagination';
+import NoteList from '@/components/NoteList/NoteList';
+import css from './Notes.client.module.css';
 
-interface NotesClientProps {
+interface NotesProps {
   tag: string;
 }
 
-export default function NotesClient({ tag }: NotesClientProps) {
+export default function Notes({ tag }: NotesProps) {
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);

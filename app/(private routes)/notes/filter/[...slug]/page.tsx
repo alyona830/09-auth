@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import { fetchNotes } from '@/lib/api/serverApi';
-import NotesClient from '@/components/NotesClient/NotesClient';
+import Notes from './Notes.client';
 import { NOTE_TAGS, type NoteTag } from '@/types/note';
 
 interface NotesPageProps {
@@ -69,7 +69,7 @@ export default async function NotesPage({ params }: NotesPageProps) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NotesClient tag={tag} />
+      <Notes tag={tag} />
     </HydrationBoundary>
   );
 }
